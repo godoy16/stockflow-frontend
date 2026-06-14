@@ -1,0 +1,67 @@
+<mat-form-field>
+    <mat-label>Categorias</mat-label>
+    <mat-select disableRipple [value]="store.category()"
+        (selectionChange)="onCategoryChange($event.value)">
+        <mat-option  value="Deporte">Deporte</mat-option>
+        <mat-option value="Musica">Musica</mat-option>
+        <mat-option value="Electronica">Electronica</mat-option>
+    </mat-select>
+</mat-form-field>
+<mat-form-field>
+    <mat-label>Productos:</mat-label>
+    <mat-select disableRipple [value]="store.productId()"
+        (selectionChange)="onProductChange($event.value)">
+        <mat-option *ngFor="let product of store.products()"  
+            [value]="product.id">{{product.name}}</mat-option>
+    </mat-select>
+</mat-form-field>
+
+<mat-card>
+    <mat-card-header>
+        <mat-card-title>Movimientos de Productos</mat-card-title>
+        
+    </mat-card-header>
+  <mat-card-content>
+        <table mat-table [dataSource]="store.movements()" class="mat-elevation-z8">
+
+        <ng-container matColumnDef="Id">
+            <th mat-header-cell *matHeaderCellDef> Id </th>
+            <td mat-cell *matCellDef="let element"> {{element.id}} </td>
+        </ng-container>
+        <ng-container matColumnDef="Nombre">
+            <th mat-header-cell *matHeaderCellDef> Nombre </th>
+            <td mat-cell *matCellDef="let element"> {{element.productName}} </td>
+        </ng-container>
+        <ng-container matColumnDef="Tipo">
+            <th mat-header-cell *matHeaderCellDef> Tipo Movimiento </th>
+            <td mat-cell *matCellDef="let element"> {{element.type}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="Razon">
+            <th mat-header-cell *matHeaderCellDef> Razon </th>
+            <td mat-cell *matCellDef="let element"> {{element.reason}} </td>
+        </ng-container>
+        <ng-container matColumnDef="Cantidad">
+            <th mat-header-cell *matHeaderCellDef> Total Existencia </th>
+            <td mat-cell *matCellDef="let element"> {{element.quantity}} </td>
+        </ng-container>
+        <ng-container matColumnDef="Fecha">
+            <th mat-header-cell *matHeaderCellDef> Fecha </th>
+            <td mat-cell *matCellDef="let element"> {{element.timestamp | date:'short' }} </td>
+        </ng-container>
+        
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+        <mat-paginator
+        [length]="store.totalItemsM()"
+        [pageSize]="store.sizeM()"
+        [pageIndex]="store.pageM()"
+        [pageSizeOptions]="[5, 10, 20]"
+        (page)="onPageChange($event)">
+        </mat-paginator>
+  </mat-card-content>
+
+
+</mat-card>
